@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# Brainniack ISO — imagem pessoal derivada do Fedora Silverblue 45 oficial puro.
+# Decisões: docs/decisoes.md. Nomes verificados em 24/12/2026: docs/verificacao-nomes.md.
+version: 1
+name: brainniack-iso
+description: Silverblue 45 personalizado para Leo (GNOME, codecs, Flatpak, hardening conservador)
+base-image: quay.io/fedora-ostree-desktops/silverblue
+image-version: 45
+modules:
+  # Assinatura cosign: policies de verificação no cliente.
+  # A chave privada vive só como secret do GitHub Actions (SIGNING_SECRET).
+  - type: signing
+
+  # Overlay de arquivos próprios: dconf, sysctl, coredump, rpm-ostreed,
+  # máscara do gnome-software.service, scripts somente-leitura.
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  # dconf de verdade (keyfiles em /etc/dconf/db/distro.d) compilado no boot.
+  - type: bling
+    install:
+      - dconf-update-service
+
+  - type: dnf
+    repos:
+      cleanup: true
+      # Codecs completos: RPM Fusion Free, lista mínima.
+      nonfree: rpmfusion
+      # Starship não existe no Fedora oficial; COPR do upstream (atim).
+      # Risco registrado em docs/verificacao-nomes.md.
+      copr:
+        - atim/starship
+    install:
+      # ffmpeg completo substitui ffmpeg-free (allow-erasing).
+      allow-erasing: true
+      packages:
+        # Codecs (RPM Fusion Free)
+        - ffmpeg
+        - libavcodec-freeworld
+        - gstreamer1-plugins-bad-freeworld
+        - gstreamer1-plugins-ugly
+        # mesa-va-drivers-freeworld fora por ora: só entra se vainfo
+        # provar ganho na GeForce 210 (decisão da pesquisa).
+        # Desktop e ferramentas
+        - gnome-shell-extension-blur-my-shell
+        - gnome-shell-extension-just-perfection
+        - gnome-tweaks
+        - distrobox
+        - fish
+        - starship
+        - just
+        # Rede preparada e fechada (nenhum peer/porta habilitado)
+        - wireguard-tools
+        # Syncthing via RPM Fedora (não há Flatpak oficial);
+        # serviço NÃO habilitado por padrão, ver receita ligar-syncthing.
+        - syncthing
+        # OCR local (ferramenta privada aprovada)
+        - tesseract
+        - tesseract-langpack-por
+        # Locale e fontes de compatibilidade livres
+        - langpacks-core-pt_BR
+        - liberation-fonts-all
+        - google-carlito-fonts
+        - google-crosextra-caladea-fonts
+    # Firefox RPM da base FICA (secundário/reserva, decisão de Leo).
+
+  # Flatpaks do sistema no primeiro boot (Flathub).
+  # Mecanismo BlueBuild verificado; ver nota em docs/decisoes.md sobre
+  # preinstall.d vs default-flatpaks.
+  - type: default-flatpaks
+    configurations:
+      - notify: false
+        scope: system
+        install:
+          - org.libreoffice.LibreOffice
+          - app.zen_browser.zen
+          - md.obsidian.Obsidian
+          - com.github.tchx84.Flatseal
+          - com.transmissionbt.Transmission
+          - org.videolan.VLC
+          - com.mattjakeman.ExtensionManager
+          - org.localsend.localsend_app
+          - io.github.flattool.Warehouse
+          - io.github.dvlv.boxbuddyrs
+          - net.nokyan.Resources
+          # Alpaca NÃO entra: IA local é receita opt-in, zero residente.
+          # Gear Lever NÃO entra: manutenção não confirmada; receita opt-in.
+
+  # Receitas blujust próprias + opt-in (files/justfiles/*.just)
+  - type: justfiles
+    install: true
+
+  - type: systemd
+    system:
+      disabled:
+        # Update de Flatpak não compete com o staged do sistema no boot;
+        # flatpak update entra na receita 'blujust atualizar'.
+        - flatpak-system-update.timer
+    user:
+      disabled:
+        - flatpak-user-update.timer

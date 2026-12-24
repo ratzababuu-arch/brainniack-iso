@@ -1,0 +1,4 @@
+# Brainniack ISO — Flatpak do primeiro boot (Flathub)
+[Flatpak Preinstall io.github.dvlv.boxbuddyrs]
+Branch=stable
+IsRuntime=false

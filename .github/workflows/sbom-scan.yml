@@ -1,0 +1,43 @@
+# Brainniack ISO — SBOM + scan de vulnerabilidades (relatório, sem trava)
+# Roda depois do build semanal, sobre a imagem publicada. Achados viram
+# relatório arquivado, não bloqueio: imagem desktop sempre tem achados e
+# travar por qualquer CVE significaria nunca publicar.
+name: sbom-scan
+on:
+  workflow_run:
+    workflows: ["bluebuild"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      image:
+        description: "Imagem para escanear (ex.: ghcr.io/USUARIO/brainniack-iso:latest)"
+        required: true
+jobs:
+  sbom:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Definir imagem
+        id: img
+        run: |
+          if [ -n "${{ inputs.image }}" ]; then
+            echo "image=${{ inputs.image }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "image=ghcr.io/${{ github.repository_owner }}/brainniack-iso:latest" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Gerar SBOM (Syft, CycloneDX)
+        uses: anchore/sbom-action@v0
+        with:
+          image: ${{ steps.img.outputs.image }}
+          format: cyclonedx-json
+          output-file: sbom.cyclonedx.json
+          artifact-name: brainniack-sbom
+      - name: Escanear SBOM (Grype, só relatório)
+        uses: anchore/scan-action@v7
+        with:
+          sbom: sbom.cyclonedx.json
+          fail-build: false
+          output-format: table

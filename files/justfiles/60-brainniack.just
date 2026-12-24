@@ -1,0 +1,46 @@
+# Brainniack ISO — receitas próprias (blujust enxuto)
+# Regras: nada de curl|sh, confirmação antes de destrutivo, tudo reversível.
+
+# Informações do sistema e do deployment
+brainniack-info:
+    /usr/share/brainniack/scripts/brainniack-info.sh
+
+# Lista resíduos de Flatpak (somente leitura, não apaga)
+flatpak-residuos:
+    /usr/share/brainniack/scripts/flatpak-residuos.sh
+
+# Visão de instalados (Flatpak, AppImages, deployment)
+instalados:
+    /usr/share/brainniack/scripts/instalados.sh
+
+# Diagnóstico de memória (zram/oomd, somente leitura)
+diagnostico-memoria:
+    /usr/share/brainniack/scripts/diagnostico-memoria.sh
+
+# Manifesto declarativo do setup
+manifesto:
+    /usr/share/brainniack/scripts/manifesto.sh
+
+# Atualizar sistema (staged: aplica no próximo reboot) e Flatpaks
+atualizar:
+    rpm-ostree upgrade
+    flatpak update -y
+    @echo "Atualização preparada. Reinicie quando quiser para aplicar."
+
+# Voltar para o deployment anterior (rollback)
+rollback:
+    @echo "Isto prepara o retorno à versão anterior no próximo reboot."
+    rpm-ostree rollback
+
+# Fixar o deployment atual (protege do descarte automático)
+pin-atual:
+    sudo ostree admin pin 0
+
+# Pausar/retomar atualização automática staged
+pausar-updates:
+    systemctl --user mask rpm-ostreed-automatic.timer 2>/dev/null || sudo systemctl mask rpm-ostreed-automatic.timer
+    @echo "Atualização automática pausada. Use 'blujust retomar-updates' para voltar."
+
+retomar-updates:
+    systemctl --user unmask rpm-ostreed-automatic.timer 2>/dev/null || sudo systemctl unmask rpm-ostreed-automatic.timer
+    @echo "Atualização automática retomada."

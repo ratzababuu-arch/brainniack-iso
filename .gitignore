@@ -1,0 +1,10 @@
+# Brainniack ISO
+*.iso
+*.img
+*.qcow2
+cosign.key
+cosign.pub.bak
+*.key
+.env
+__pycache__/
+.DS_Store

@@ -1,0 +1,4 @@
+# Brainniack ISO — Flatpak do primeiro boot (Flathub)
+[Flatpak Preinstall org.localsend.localsend_app]
+Branch=stable
+IsRuntime=false

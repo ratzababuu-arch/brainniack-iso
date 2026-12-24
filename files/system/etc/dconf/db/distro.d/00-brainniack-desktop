@@ -1,0 +1,35 @@
+# Brainniack ISO — padrões de desktop (dconf system-db)
+# Valores são padrão inicial; o usuário pode mudar depois sem brigar com update.
+
+[org/gnome/desktop/interface]
+clock-format='24h'
+
+[org/gnome/desktop/input-sources]
+sources=[('xkb', 'br')]
+
+[org/gnome/shell]
+enabled-extensions=['blur-my-shell@aunetx', 'just-perfection-desktop@just-perfection']
+
+# Just Perfection: sem eventos e sem relógio mundial no menu do relógio.
+# Chaves a validar contra o schema da versão empacotada no build
+# (scripts/verificar-schemas.sh); se a chave mudar, o dconf ignora.
+[org/gnome/shell/extensions/just-perfection]
+events-button=false
+world-clock=false
+
+# Meteorologia: Bom Jesus do Itabapoana por coordenadas (sede do município,
+# aprox. -21.1339, -41.6839; fonte libgweather/MET Norway, não INMET).
+[org/gnome/Weather]
+automatic-location=false
+locations=[<(uint32 2, <('Bom Jesus do Itabapoana', '', false, [(-0.368856138787230, -0.727521300072064)], @a(dd) [])>)>]
+
+[org/gnome/shell/weather]
+automatic-location=false
+locations=[<(uint32 2, <('Bom Jesus do Itabapoana', '', false, [(-0.368856138787230, -0.727521300072064)], @a(dd) [])>)>]
+
+[org/gnome/GWeather4]
+temperature-unit='centigrade'
+
+# GNOME Software: sem provedor de busca residente; loja só no clique.
+[org/gnome/desktop/search-providers]
+disabled=['org.gnome.Software.desktop']
