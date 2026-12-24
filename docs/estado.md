@@ -1,0 +1,30 @@
+# Estado do projeto — 24/12/2026
+
+- Repositório público: https://github.com/ratzababuu-arch/brainniack-iso
+  (decisão de Leo: manter público; receita aberta, dados pessoais fora).
+- Fase 1 enviada na branch `main` (commit inicial `3b5449a`).
+- Primeiro build (run #1, push do commit inicial): **falhou em 28s**,
+  antes de publicar imagem — faltava `cosign.pub` na raiz, exigido pelo
+  módulo `signing`, e o secret de assinatura.
+- Assinatura: keyless OIDC **não** serve aqui. A documentação oficial do
+  BlueBuild (https://blue-build.org/how-to/cosign/) e o módulo `signing`
+  usam par de chaves: política do cliente verifica com `keyPath`
+  (`/etc/pki/containers/*.pub`), sem suporte a identidade Fulcio/OIDC.
+  Por isso: par ECDSA P-256 gerado, `cosign.pub` commitado na raiz,
+  chave privada **fora do repositório**, a cadastrar como secret
+  `SIGNING_SECRET` pelo próprio Leo em Settings → Secrets and variables
+  → Actions. Nunca enviar a chave privada por chat.
+- Imagem GHCR `ghcr.io/ratzababuu-arch/brainniack-iso`: ainda não
+  publicada (depende do secret + build verde).
+- SBOM/scan: workflow presente, roda após build com sucesso.
+
+## Próximos passos
+
+1. Leo cadastra `SIGNING_SECRET` (conteúdo da chave privada cosign) e
+   confirma 2FA ativo com códigos de recuperação guardados fora do PC.
+2. Build verde no Actions → imagem assinada no GHCR público.
+3. Teste de rebase no PC de Leo: pin do deployment atual, rebase,
+   dias de uso, rollback testado de verdade.
+4. ISO gerada da mesma imagem, boot testado em BIOS legada (G41MT-S2).
+5. Pasta **Brainniack ISO** no Drive: ISO + SHA-256 + SBOM por versão.
+6. Inventário de rede (CGNAT decide WireGuard/Tailscale/VPS).

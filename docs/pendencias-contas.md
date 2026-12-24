@@ -1,6 +1,7 @@
 # Pendências que dependem de Leo (contas e hardware)
 
-Nada disto foi criado ou publicado na fase 1. Sem senhas em chat.
+Atualizado em 24/12/2026: conta e repositório público criados
+(ratzababuu-arch/brainniack-iso), projeto enviado. Sem senhas em chat.
 
 1. **Conta GitHub** (se ainda não tiver) para hospedar este repositório e
    o GHCR público da imagem. Criar em github.com com e-mail dele, MFA
