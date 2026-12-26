@@ -71,7 +71,7 @@ modules:
   # preinstall.d vs default-flatpaks.
   - type: default-flatpaks
     configurations:
-      - notify: false
+      - notify: true
         scope: system
         install:
           - org.libreoffice.LibreOffice

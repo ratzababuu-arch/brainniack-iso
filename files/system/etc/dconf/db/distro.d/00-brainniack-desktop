@@ -3,6 +3,7 @@
 
 [org/gnome/desktop/interface]
 clock-format='24h'
+color-scheme='prefer-dark'
 
 [org/gnome/desktop/input-sources]
 sources=[('xkb', 'br')]
@@ -16,6 +17,7 @@ enabled-extensions=['blur-my-shell@aunetx', 'just-perfection-desktop@just-perfec
 [org/gnome/shell/extensions/just-perfection]
 events-button=false
 world-clock=false
+weather=true
 
 # Meteorologia: Bom Jesus do Itabapoana por coordenadas (sede do município,
 # aprox. -21.1339, -41.6839; fonte libgweather/MET Norway, não INMET).
