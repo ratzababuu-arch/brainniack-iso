@@ -30,3 +30,5 @@
 6. Inventário de rede (CGNAT decide WireGuard/Tailscale/VPS).
 
 - 2026-12-25: SIGNING_SECRET cadastrado por Leo; chave rotacionada apos exposicao em print, cosign.pub novo.
+
+- 2026-12-25 23:18: build verde (13m42s, run 51881479647). Imagem publicada ghcr.io/ratzababuu-arch/brainniack-iso:latest (digest sha256:f689c6f8...), tags 45/20261226, assinaturas .sig presentes. Chave cosign formato sigstore; systemd module removido (timers flatpak inexistentes na base).
