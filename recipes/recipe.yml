@@ -91,16 +91,3 @@ modules:
   # Receitas blujust próprias + opt-in (files/justfiles/*.just)
   - type: justfiles
     install: true
-
-  - type: systemd
-    system:
-      disabled:
-        # Update de Flatpak não compete com o staged do sistema no boot;
-        # flatpak update entra na receita 'blujust atualizar'.
-        - flatpak-system-update.timer
-    user:
-      disabled:
-        - flatpak-user-update.timer
-
-# build com SIGNING_SECRET cadastrado (2026-12-25)
-# chave cosign no formato sigstore (2026-12-25)
