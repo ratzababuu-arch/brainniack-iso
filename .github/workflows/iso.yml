@@ -29,3 +29,5 @@ jobs:
             brainniack-iso.iso
             brainniack-iso.iso.sha256sum
           retention-days: 30
+
+# regenerar ISO 2026-12-26 v2
