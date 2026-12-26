@@ -28,3 +28,5 @@
 4. ISO gerada da mesma imagem, boot testado em BIOS legada (G41MT-S2).
 5. Pasta **Brainniack ISO** no Drive: ISO + SHA-256 + SBOM por versão.
 6. Inventário de rede (CGNAT decide WireGuard/Tailscale/VPS).
+
+- 2026-12-25: SIGNING_SECRET cadastrado por Leo; chave rotacionada apos exposicao em print, cosign.pub novo.
