@@ -101,3 +101,5 @@ modules:
     user:
       disabled:
         - flatpak-user-update.timer
+
+# build com SIGNING_SECRET cadastrado (2026-12-25)
