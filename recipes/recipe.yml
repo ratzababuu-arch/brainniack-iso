@@ -103,3 +103,4 @@ modules:
         - flatpak-user-update.timer
 
 # build com SIGNING_SECRET cadastrado (2026-12-25)
+# chave cosign no formato sigstore (2026-12-25)
