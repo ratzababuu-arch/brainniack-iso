@@ -40,3 +40,9 @@
 - 2026-12-27: Leo testou a v2, funcionando bem, e deu liberdade para a
   v3 completa (uso prolongado). Syncthing removido por decisão dele
   (app pago de sincronização virá pelo instalador que ele mandará).
+- 2026-12-27: v3 enviada (commit 59480f6; build de imagem run
+  52163791384 verde, 20:02–20:16 UTC). ISO v3 regenerada (commit
+  42d188a; build-iso run 52165675208 verde, 20:17–20:33 UTC):
+  artefato brainniack-iso de 4.215.970.042 bytes (~4,22 GB),
+  digest do artefato sha256:c71151a72ec1ca05a8461f6aea22e9679157a7cc898786d36283b750410ec8e3,
+  expira em 2027-01-26. SHA-256 da ISO vai dentro do artefato.
