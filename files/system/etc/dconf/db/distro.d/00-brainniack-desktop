@@ -4,12 +4,17 @@
 [org/gnome/desktop/interface]
 clock-format='24h'
 color-scheme='prefer-dark'
+accent-color='blue'
+show-battery-percentage=true
+clock-show-date=true
+clock-show-weekday=true
 
 [org/gnome/desktop/input-sources]
 sources=[('xkb', 'br')]
 
 [org/gnome/shell]
-enabled-extensions=['blur-my-shell@aunetx', 'just-perfection-desktop@just-perfection']
+favorite-apps=['app.zen_browser.zen.desktop', 'md.obsidian.Obsidian.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Ptyxis.desktop', 'org.libreoffice.LibreOffice.desktop', 'org.keepassxc.KeePassXC.desktop', 'org.gnome.World.PikaBackup.desktop']
+enabled-extensions=['blur-my-shell@aunetx', 'just-perfection-desktop@just-perfection', 'appindicatorsupport@rgcjonas.gmail.com']
 
 # Just Perfection: sem eventos e sem relógio mundial no menu do relógio.
 # Chaves a validar contra o schema da versão empacotada no build
@@ -35,3 +40,50 @@ temperature-unit='centigrade'
 # GNOME Software: sem provedor de busca residente; loja só no clique.
 [org/gnome/desktop/search-providers]
 disabled=['org.gnome.Software.desktop']
+
+
+
+# Luz noturna automática ao entardecer (descanso visual, sem custo)
+[org/gnome/settings-daemon/plugins/color]
+night-light-enabled=true
+night-light-schedule-automatic=true
+night-light-temperature=uint32 3700
+
+# Privacidade usável: sem localização, limpeza automática de lixo/temp,
+# tela bloqueia sozinha; histórico de arquivos fica (útil no dia a dia).
+[org/gnome/system/location]
+enabled=false
+
+[org/gnome/desktop/privacy]
+remove-old-trash-files=true
+remove-old-temp-files=true
+old-files-age=uint32 30
+report-technical-problems=false
+send-software-usage-stats=false
+
+[org/gnome/desktop/screensaver]
+lock-enabled=true
+lock-delay=uint32 60
+
+[org/gnome/desktop/session]
+idle-delay=uint32 600
+
+# Atalhos próprios: OCR de região (Super+Shift+O) e terminal (Super+Return).
+# Brainniack Janela abre pelo atalho se o binário estiver em ~/Aplicativos.
+[org/gnome/settings-daemon/plugins/media-keys]
+custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/ocr/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/janela/']
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/ocr]
+name='OCR de região (Brainniack)'
+command='/usr/share/brainniack/scripts/ocr-regiao.sh'
+binding='<Super><Shift>o'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal]
+name='Terminal'
+command='ptyxis'
+binding='<Super>Return'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/janela]
+name='Brainniack Janela'
+command='/usr/share/brainniack/scripts/abrir-janela.sh'
+binding='<Super><Shift>b'

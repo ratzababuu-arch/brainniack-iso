@@ -46,6 +46,7 @@ modules:
         # Desktop e ferramentas
         - gnome-shell-extension-blur-my-shell
         - gnome-shell-extension-just-perfection
+        - gnome-shell-extension-appindicator
         - gnome-tweaks
         - distrobox
         - fish
@@ -53,9 +54,8 @@ modules:
         - just
         # Rede preparada e fechada (nenhum peer/porta habilitado)
         - wireguard-tools
-        # Syncthing via RPM Fedora (não há Flatpak oficial);
-        # serviço NÃO habilitado por padrão, ver receita ligar-syncthing.
-        - syncthing
+        # Sincronização: app pago que Leo instalará ele mesmo (27/12/2026);
+        # nenhum serviço de sync na imagem.
         # OCR local (ferramenta privada aprovada)
         - tesseract
         - tesseract-langpack-por
@@ -64,6 +64,15 @@ modules:
         - liberation-fonts-all
         - google-carlito-fonts
         - google-crosextra-caladea-fonts
+        - google-noto-color-emoji-fonts
+        # Ferramentas leves de uso diário (sem residente, CPU antiga ok)
+        - wl-clipboard
+        - ripgrep
+        - fd-find
+        - htop
+        - unzip
+        - p7zip
+        - smartmontools
     # Firefox RPM da base FICA (secundário/reserva, decisão de Leo).
 
   # Flatpaks do sistema no primeiro boot (Flathub).
@@ -85,8 +94,12 @@ modules:
           - io.github.flattool.Warehouse
           - io.github.dvlv.boxbuddyrs
           - net.nokyan.Resources
+          # v3 (27/12/2026, liberdade de Leo): uso prolongado
+          - org.gnome.World.PikaBackup
+          - org.keepassxc.KeePassXC
+          - com.github.johnfactotum.Foliate
           # Alpaca NÃO entra: IA local é receita opt-in, zero residente.
-          # Gear Lever NÃO entra: manutenção não confirmada; receita opt-in.
+          # Gear Lever NÃO entra: desenvolvimento suspenso (verificado 27/12/2026); receita opt-in.
 
   # Receitas blujust próprias + opt-in (files/justfiles/*.just)
   - type: justfiles

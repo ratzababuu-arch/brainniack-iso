@@ -44,3 +44,15 @@ pausar-updates:
 retomar-updates:
     systemctl --user unmask rpm-ostreed-automatic.timer 2>/dev/null || sudo systemctl unmask rpm-ostreed-automatic.timer
     @echo "Atualização automática retomada."
+
+# Checklist de primeiro uso (pós-instalação)
+primeiro-uso:
+    /usr/share/brainniack/scripts/primeiro-uso.sh
+
+# OCR de região para a área de transferência (atalho Super+Shift+O)
+ocr-regiao:
+    /usr/share/brainniack/scripts/ocr-regiao.sh
+
+# Saúde do SSD (SMART, somente leitura)
+saude-disco:
+    sudo smartctl -H /dev/sda || sudo smartctl -H /dev/nvme0n1

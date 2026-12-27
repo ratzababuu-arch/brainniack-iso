@@ -17,8 +17,7 @@ Data: 24/12/2026. Aprovadas por Leo item a item; compilação autorizada pelo
 ## Apps
 - Flatpak pré-instalado (preinstall.d): LibreOffice, Zen (primário),
   Obsidian, Flatseal, Transmission, VLC (não padrão), Extension Manager,
-  LocalSend, Warehouse, BoxBuddy, Syncthing (cofre Obsidian, só rede
-  local/VPN, com backup por baixo).
+  LocalSend, Warehouse, BoxBuddy.
 - Firefox secundário/reserva; perfil bancário separado no Zen e no Firefox.
 - Showtime AppImage no usuário, player padrão de vídeo, hash verificado.
 - PDFcraft instalado por decisão de Leo (forma verificada na fase 1).
@@ -71,9 +70,33 @@ Data: 24/12/2026. Aprovadas por Leo item a item; compilação autorizada pelo
   colateral incomodar no teste, migrar só para preinstall.d + remote
   Flathub embutido.
 - Em Silverblue puro o comando de receitas é `blujust`, não `ujust`.
-- Syncthing entra como RPM Fedora, serviço desligado por padrão;
-  ligar pela receita, com discovery/relay públicos desligados.
 - Starship via COPR atim/starship (não existe no Fedora oficial).
 - PDFcraft: AppImage oficial pinado via receita (versão e SHA256SUMS
   conferidos), fora da imagem; CPU antiga sem requisito oficial, testar.
 - Gear Lever fora da pré-instalação (manutenção não confirmada).
+
+## Rodada v3 — 27/12/2026 (liberdade dada por Leo)
+Leo testou a v2 (funcionando bem) e autorizou completar tudo que faltava
+para uso prolongado, com liberdade de pesquisa pelo perfil dele.
+Entrou: Pika Backup, KeePassXC e Foliate (Flatpak, IDs conferidos no
+Flathub em 27/12/2026); AppIndicator (bandeja p/ KeePassXC e afins);
+fonte emoji colorida; wl-clipboard, ripgrep, fd-find, htop, unzip, p7zip,
+smartmontools; dock com favoritos do uso dele; luz noturna automática;
+privacidade usável (localização off, limpeza de lixo/temp, bloqueio de
+tela); atalhos Super+Return (terminal), Super+Shift+O (OCR de região),
+Super+Shift+B (Brainniack Janela em ~/Aplicativos); receitas reais
+primeiro-uso, configurar-showtime, instalar-pdfcraft (0.23.2 pinado com
+SHA-256 conferido), instalar-codex (binário oficial, confirmação),
+instalar-ia-local/remover-ia, saude-disco.
+Ficou fora: Gear Lever pré-instalado (desenvolvimento suspenso, 4.6.2
+jul/2026 — só receita opt-in com aviso); mesa-va-drivers-freeworld (sem
+evidência de ganho na GeForce 210); USBGuard/NTS/DNS custom (sem teste no
+hardware, risco de atrito); overrides Flatpak apertados na imagem
+(quebraria Obsidian/Transmission sem conhecer os caminhos dele);
+Brainniack Janela embutida (sem AppImage ainda; atalho abre se estiver
+em ~/Aplicativos); Antigravity pinado (sem binário verificável).
+**Sincronização (decisão de Leo, 27/12/2026): Syncthing REMOVIDO da
+imagem.** Leo arrumou um app pago de sincronização (ele acha que se chama
+"In Sync"), vai instalá-lo ele mesmo na próxima versão e depois mandará
+o instalador para Brainniack incluir nas versões seguintes. Não incluir
+nem pesquisar/instalar esse app por conta própria até ele mandar.

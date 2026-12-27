@@ -36,7 +36,7 @@ Rebase a partir do Silverblue atual, com o deployment atual pinado antes:
 
 ```bash
 sudo ostree admin pin 0
-rpm-ostree rebase ostree-image-signed:docker://ghcr.io/USUARIO/brainniack-iso:latest
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/ratzababuu-arch/brainniack-iso:latest
 ```
 
 Rollback se algo quebrar: `blujust rollback` e reiniciar.
@@ -44,11 +44,13 @@ Rollback se algo quebrar: `blujust rollback` e reiniciar.
 ISO de instalação a partir da imagem publicada:
 
 ```bash
-sudo bluebuild generate-iso --iso-name brainniack-iso.iso image ghcr.io/USUARIO/brainniack-iso
+sudo bluebuild generate-iso --iso-name brainniack-iso.iso image ghcr.io/ratzababuu-arch/brainniack-iso
 ```
 
 ## Estado
 
-Fase 1 (24/12/2026): projeto criado e validado localmente. Primeiro build
-depende da conta GitHub/GHCR e da chave cosign de Leo — ver
-`docs/pendencias-contas.md`. Nada foi publicado ainda.
+Imagem publicada e assinada em GHCR, build semanal automático. ISO v1
+testada por Leo em 26/12/2026, v2 (tema escuro, clima no painel,
+notificação de Flatpaks) testada e aprovada em 27/12/2026; v3 completa
+para uso prolongado na mesma data (ver `docs/decisoes.md`, rodada v3).
+Depois de instalar, rode `blujust primeiro-uso`.

@@ -1,4 +1,4 @@
-# Estado do projeto — 24/12/2026
+# Estado do projeto — 27/12/2026
 
 - Repositório público: https://github.com/ratzababuu-arch/brainniack-iso
   (decisão de Leo: manter público; receita aberta, dados pessoais fora).
@@ -14,8 +14,8 @@
   chave privada **fora do repositório**, a cadastrar como secret
   `SIGNING_SECRET` pelo próprio Leo em Settings → Secrets and variables
   → Actions. Nunca enviar a chave privada por chat.
-- Imagem GHCR `ghcr.io/ratzababuu-arch/brainniack-iso`: ainda não
-  publicada (depende do secret + build verde).
+- Imagem GHCR `ghcr.io/ratzababuu-arch/brainniack-iso:latest`: publicada
+  e assinada; build semanal segunda 06:00 UTC.
 - SBOM/scan: workflow presente, roda após build com sucesso.
 
 ## Próximos passos
@@ -32,3 +32,11 @@
 - 2026-12-25: SIGNING_SECRET cadastrado por Leo; chave rotacionada apos exposicao em print, cosign.pub novo.
 
 - 2026-12-25 23:18: build verde (13m42s, run 51881479647). Imagem publicada ghcr.io/ratzababuu-arch/brainniack-iso:latest (digest sha256:f689c6f8...), tags 45/20261226, assinaturas .sig presentes. Chave cosign formato sigstore; systemd module removido (timers flatpak inexistentes na base).
+
+- 2026-12-26: ISO v1 gerada e testada por Leo (boot e uso OK; Flatpaks só
+  no sistema instalado, não na sessão live). ISO v2 com tema escuro
+  padrão, clima de Bom Jesus no painel e notificação de Flatpaks
+  (build-iso run 52004191740).
+- 2026-12-27: Leo testou a v2, funcionando bem, e deu liberdade para a
+  v3 completa (uso prolongado). Syncthing removido por decisão dele
+  (app pago de sincronização virá pelo instalador que ele mandará).

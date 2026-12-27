@@ -30,4 +30,22 @@ for f in files/system/etc/flatpak/preinstall.d/*.preinstall; do
   grep -q '^\[Flatpak Preinstall' "$f" && echo "OK   $f" || { echo "ERRO formato $f"; exit 1; }
 done
 [ "$found" -eq 0 ] && echo "nenhum arquivo preinstall.d"
+echo "== consistência receita x preinstall.d e dconf =="
+python3 - <<'PYEOF'
+import pathlib, re, sys, collections
+recipe = pathlib.Path("recipes/recipe.yml").read_text()
+ids_recipe = set(re.findall(r"^\s+- ((?:[a-z]+\.)+[A-Za-z0-9_.-]+)$", recipe, re.M))
+ids_pre = {f.name[:-len(".preinstall")] for f in pathlib.Path("files/system/etc/flatpak/preinstall.d").glob("*.preinstall")}
+flat = {i for i in ids_recipe if i.count(".") >= 2}
+missing = ids_pre - flat
+if missing:
+    print("ERRO preinstall sem receita:", missing); sys.exit(1)
+print("OK   preinstall.d consistente com a receita:", len(ids_pre), "apps")
+dconf = pathlib.Path("files/system/etc/dconf/db/distro.d/00-brainniack-desktop").read_text()
+groups = [l for l in dconf.splitlines() if l.startswith("[")]
+dup = [g for g, c in collections.Counter(groups).items() if c > 1]
+if dup:
+    print("ERRO grupos dconf duplicados:", dup); sys.exit(1)
+print("OK   dconf sem grupos duplicados:", len(groups), "grupos")
+PYEOF
 echo "Tudo válido."

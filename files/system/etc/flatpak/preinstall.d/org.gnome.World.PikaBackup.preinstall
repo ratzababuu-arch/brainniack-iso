@@ -1,0 +1,4 @@
+# Brainniack ISO — Flatpak do primeiro boot (Flathub)
+[Flatpak Preinstall org.gnome.World.PikaBackup]
+Branch=stable
+IsRuntime=false
