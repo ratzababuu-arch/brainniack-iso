@@ -53,3 +53,9 @@
   (Bom Jesus no painel). Leo aprovou pesquisa de seguranca completa +
   LUKS por padrao (desempenho avaliado) + YubiKey futura e deu prossiga
   na v4 completa. Ver docs/v4-anotacoes-leo.md e docs/luks-yubikey-v4.md.
+- 2026-12-29/30: v4 enviada (commit e42b16a); imagem verde run
+  52656259629; ISO v4 regenerada apos imagem (commit 6818165), run
+  52658586781 verde, artefato brainniack-iso 4.330.109.404 bytes,
+  digest sha256:556ef00843f38f8b0002889c72d4ef46ab91ea6ccc6df4568261152c96fd439f,
+  expira 2027-01-29. Variante silverblue (disco inteiro). LUKS so em
+  instalacao limpa com backup; update do sistema atual nao converte.
