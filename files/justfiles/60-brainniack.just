@@ -56,3 +56,22 @@ ocr-regiao:
 # Saúde do SSD (SMART, somente leitura)
 saude-disco:
     sudo smartctl -H /dev/sda || sudo smartctl -H /dev/nvme0n1
+
+# Checklist mensal de seguranca (somente leitura)
+seguranca-checklist:
+    /usr/share/brainniack/scripts/seguranca-checklist.sh
+
+# Permissoes basicas 700/600
+permissoes-basicas:
+    /usr/share/brainniack/scripts/permissoes-basicas.sh
+
+# Cofre cifrado pequeno (gocryptfs), fechado por padrao
+cofre-abrir:
+    /usr/share/brainniack/scripts/cofre.sh abrir
+
+cofre-fechar:
+    /usr/share/brainniack/scripts/cofre.sh fechar
+
+# Kargs de seguranca Tier 1 (local, reversivel, com pin antes)
+aplicar-kargs-seguranca:
+    /usr/share/brainniack/scripts/aplicar-kargs-seguranca.sh

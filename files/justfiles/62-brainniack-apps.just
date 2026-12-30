@@ -12,3 +12,7 @@ instalar-pdfcraft:
 instalar-gearlever:
     @echo "Aviso: o desenvolvimento do Gear Lever está suspenso (4.6.2, jul/2026)."
     flatpak install -y flathub it.mijorus.gearlever
+
+# Apps prontos: PDFcraft pinado + Showtime padrao + Janela (ja na imagem)
+preparar-apps:
+    /usr/share/brainniack/scripts/preparar-apps.sh

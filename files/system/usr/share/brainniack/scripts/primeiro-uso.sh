@@ -11,9 +11,16 @@ Brainniack ISO — checklist de primeiro uso
    sincronização não é backup.
 6. Obsidian: abra o cofre. A sincronização será pelo app pago que você
    instalará (instalador vem depois para as próximas versões).
-7. PDF: blujust instalar-pdfcraft  (baixa pinado e confere SHA-256)
+7. Apps prontos: blujust preparar-apps  (PDFcraft pinado + Showtime padrao)
 8. Fixe esta versão boa: blujust pin-atual
    Se uma atualização quebrar: blujust rollback e reinicie.
 9. Atalhos: Super+Return terminal · Super+Shift+O OCR de região ·
-   Super+Shift+B Brainniack Janela (se estiver em ~/Aplicativos).
+   Super+Shift+B Brainniack Janela (vem na imagem, sandbox so na pasta
+   ~/Brainniack-Agente; feche a janela e nada fica residente).
 TXT
+
+cat <<'TXT2'
+10. Seguranca v4: blujust permissoes-basicas · blujust seguranca-checklist
+    (mensal) · cofre: blujust cofre-abrir / cofre-fechar.
+    Backup em USB desconectado depois, com teste de restauracao.
+TXT2

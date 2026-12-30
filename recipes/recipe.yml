@@ -3,7 +3,7 @@
 # Decisões: docs/decisoes.md. Nomes verificados em 24/12/2026: docs/verificacao-nomes.md.
 version: 1
 name: brainniack-iso
-description: Silverblue 45 personalizado para Leo (GNOME, codecs, Flatpak, hardening conservador)
+description: Silverblue 45 personalizado para Leo v4 (GNOME, codecs, Flatpak, hardening Tier 1, Janela)
 base-image: quay.io/fedora-ostree-desktops/silverblue
 image-version: 45
 modules:
@@ -48,6 +48,14 @@ modules:
         - gnome-shell-extension-just-perfection
         - gnome-shell-extension-appindicator
         - gnome-tweaks
+        # v4: meteorologia e editor TXT que faltavam na v3
+        - gnome-weather
+        - gnome-text-editor
+        - ptyxis
+        # v4 seguranca Tier 1: cofre, backup longevo, sandbox do agente
+        - gocryptfs
+        - age
+        - bubblewrap
         - distrobox
         - fish
         - starship

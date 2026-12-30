@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Brainniack Janela
+Comment=Janela leve de IA sob demanda, sem residente, com aprovacao antes de agir
+Exec=/usr/share/brainniack/scripts/abrir-janela.sh
+Icon=utilities-terminal
+Terminal=false
+Categories=Utility;

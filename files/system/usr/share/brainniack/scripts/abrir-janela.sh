@@ -1,7 +1,28 @@
 #!/usr/bin/env bash
-# Abre a Brainniack Janela se estiver em ~/Aplicativos ou no PATH.
+# Brainniack Janela v4: embutida na imagem (/usr/bin), zero residente.
+# Sandbox bubblewrap em miniatura (identidade do agente): enxerga so
+# ~/Brainniack-Agente + config/estado proprios. Sem home, sem .ssh, sem cofre.
+# Rede liberada apenas para o endpoint configurado pelo Leo (curl no app).
 set -euo pipefail
-for c in "$HOME/Aplicativos/brainniack-janela" "$HOME/Aplicativos/Brainniack-Janela.AppImage" "$(command -v brainniack-janela || true)"; do
-  [ -n "$c" ] && [ -x "$c" ] && exec "$c"
-done
-notify-send "Brainniack Janela" "Não encontrada em ~/Aplicativos. Veja blujust primeiro-uso." 2>/dev/null || echo "Brainniack Janela não encontrada em ~/Aplicativos."
+BIN=/usr/bin/brainniack-janela
+[ -x "$BIN" ] || BIN="$HOME/Aplicativos/brainniack-janela"
+[ -x "$BIN" ] || { notify-send "Brainniack Janela" "Nao encontrada." 2>/dev/null || echo "Brainniack Janela nao encontrada."; exit 1; }
+mkdir -p "$HOME/Brainniack-Agente" "$HOME/.config/brainniack-janela" "$HOME/.local/state/brainniack-janela" "$HOME/.local/share/brainniack-janela"
+chmod 700 "$HOME/Brainniack-Agente" "$HOME/.config/brainniack-janela" 2>/dev/null || true
+if command -v bwrap >/dev/null 2>&1; then
+  RUNTIME="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+  exec bwrap \
+    --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \
+    --symlink usr/lib64 /lib64 --symlink usr/sbin /sbin \
+    --ro-bind /etc /etc --dev /dev --proc /proc --tmpfs /tmp \
+    --bind "$RUNTIME" "$RUNTIME" \
+    --bind "$HOME/Brainniack-Agente" /home/agente/Brainniack-Agente \
+    --bind "$HOME/.config/brainniack-janela" /home/agente/.config/brainniack-janela \
+    --bind "$HOME/.local/state/brainniack-janela" /home/agente/.local/state/brainniack-janela \
+    --bind "$HOME/.local/share/brainniack-janela" /home/agente/.local/share/brainniack-janela \
+    --setenv HOME /home/agente --setenv XDG_RUNTIME_DIR "$RUNTIME" \
+    --die-with-parent --new-session \
+    "$BIN"
+fi
+notify-send "Brainniack Janela" "bubblewrap ausente: abrindo sem sandbox." 2>/dev/null || true
+exec "$BIN"

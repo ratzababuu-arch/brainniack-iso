@@ -46,3 +46,10 @@
   artefato brainniack-iso de 4.215.970.042 bytes (~4,22 GB),
   digest do artefato sha256:c71151a72ec1ca05a8461f6aea22e9679157a7cc898786d36283b750410ec8e3,
   expira em 2027-01-26. SHA-256 da ISO vai dentro do artefato.
+- 2026-12-29: v3 instalada por Leo, rapida (~881 MB RAM), Flatpaks ok
+  apos nao reiniciar durante instalacao; LV root nasceu 15 GB (variante
+  kinoite padrao do generate-iso) num disco de 298 GB — Leo expandiu
+  para 297 GB com lvextend; meteorologia instalada por ele e funcionando
+  (Bom Jesus no painel). Leo aprovou pesquisa de seguranca completa +
+  LUKS por padrao (desempenho avaliado) + YubiKey futura e deu prossiga
+  na v4 completa. Ver docs/v4-anotacoes-leo.md e docs/luks-yubikey-v4.md.
