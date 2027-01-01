@@ -15,6 +15,8 @@ if command -v bwrap >/dev/null 2>&1; then
     --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \
     --symlink usr/lib64 /lib64 --symlink usr/sbin /sbin \
     --ro-bind /etc /etc --dev /dev --proc /proc --tmpfs /tmp \
+    --ro-bind-try /run/systemd/resolve /run/systemd/resolve \
+    --ro-bind-try /run/NetworkManager /run/NetworkManager \
     --bind "$RUNTIME" "$RUNTIME" \
     --bind "$HOME/Brainniack-Agente" /home/agente/Brainniack-Agente \
     --bind "$HOME/.config/brainniack-janela" /home/agente/.config/brainniack-janela \
