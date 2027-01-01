@@ -6,3 +6,4 @@ Exec=/usr/share/brainniack/scripts/abrir-janela.sh
 Icon=brainniack-janela
 Terminal=false
 Categories=Utility;Network;
+StartupWMClass=com.leobji.brainniack.janela

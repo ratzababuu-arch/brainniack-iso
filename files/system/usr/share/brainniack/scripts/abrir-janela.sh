@@ -2,7 +2,10 @@
 # Brainniack Janela v4: embutida na imagem (/usr/bin), zero residente.
 # Sandbox bubblewrap em miniatura (identidade do agente): enxerga so
 # ~/Brainniack-Agente + config/estado proprios. Sem home, sem .ssh, sem cofre.
-# Rede liberada apenas para o endpoint configurado pelo Leo (curl no app).
+# Rede: o sandbox COMPARTILHA a rede do host (sem --unshare-net, para o
+# DNS funcionar); quem limita e o app, que so faz curl ao endpoint
+# configurado. Restricao de rede de verdade (proxy com allowlist) fica
+# para o harness futuro — nao prometer o que o bubblewrap nao entrega.
 set -euo pipefail
 BIN=/usr/bin/brainniack-janela
 [ -x "$BIN" ] || BIN="$HOME/Aplicativos/brainniack-janela"

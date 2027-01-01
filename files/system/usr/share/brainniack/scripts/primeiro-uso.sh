@@ -23,4 +23,11 @@ cat <<'TXT2'
 10. Seguranca v4: blujust permissoes-basicas · blujust seguranca-checklist
     (mensal) · cofre: blujust cofre-abrir / cofre-fechar.
     Backup em USB desconectado depois, com teste de restauracao.
+11. Cascata gratuita na Janela: crie conta gratuita no Groq
+    (console.groq.com, sem cartao), gere uma chave de API e grave
+    ~/.config/brainniack-janela/config.toml com endpoint/model/api_key,
+    permissao 600. A chave NUNCA passa por chat nem print; cola direto
+    no arquivo. Teste na aba Conversa (Super+Shift+B).
+12. Fixe a Brainniack Janela na barra: abra pelo menu, botao direito no
+    icone dela na barra, "Fixar na barra" (icone escudo grafite/ouro).
 TXT2

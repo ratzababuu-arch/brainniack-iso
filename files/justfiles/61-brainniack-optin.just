@@ -38,9 +38,18 @@ remover-ia:
     rm -f ~/.local/bin/codex
     @echo "Alpaca e Codex removidos. Modelos em ~/.local/share ficam: apague se quiser."
 
-# LinuxToys GUI opcional: não entra na imagem
+# LinuxToys GUI opcional: não entra na imagem; opt-in de Leo (01/01/2027),
+# AppImage oficial pinado com SHA-256 conferido, MCP/bug report desligados
+# na mão após abrir, nenhum tweak nativo sem revisão.
 instalar-linuxtoys-appimage:
-    @echo "LinuxToys não entra na imagem (auditoria 24/12/2026). Se quiser a GUI,"
-    @echo "baixe o AppImage oficial de https://github.com/psygreg/linuxtoys/releases"
-    @echo "para ~/Aplicativos, confira o checksum da release, MCP e bug report"
-    @echo "automático DESLIGADOS, nenhum tweak nativo sem revisão."
+    #!/usr/bin/env bash
+    set -euo pipefail
+    ver="7.2027.0101.0"; file="LinuxToys-${ver}-x86_64.AppImage"
+    sha="d3baa51b7348ca7758041254b292c9e7bfd186fb0e8092dec29fa52924846e07"
+    echo "Baixa o LinuxToys $ver oficial (~69 MB) para ~/Aplicativos, checksum conferido."
+    read -rp "Continuar? [s/N] " r; [ "$r" = "s" ] || exit 0
+    mkdir -p "$HOME/Aplicativos"; cd "$(mktemp -d)"
+    curl -fL -o "$file" "https://github.com/psygreg/linuxtoys/releases/download/$ver/$file"
+    echo "$sha  $file" | sha256sum -c -
+    install -m755 "$file" "$HOME/Aplicativos/$file"
+    echo "Instalado. Ao abrir: MCP e bug report automatico DESLIGADOS."

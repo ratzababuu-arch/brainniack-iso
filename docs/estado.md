@@ -1,4 +1,4 @@
-# Estado do projeto — 27/12/2026
+# Estado do projeto — atualizado 01/01/2027
 
 - Repositório público: https://github.com/ratzababuu-arch/brainniack-iso
   (decisão de Leo: manter público; receita aberta, dados pessoais fora).
@@ -59,3 +59,32 @@
   digest sha256:556ef00843f38f8b0002889c72d4ef46ab91ea6ccc6df4568261152c96fd439f,
   expira 2027-01-29. Variante silverblue (disco inteiro). LUKS so em
   instalacao limpa com backup; update do sistema atual nao converte.
+- 2026-12-30: v4 em uso na maquina real; Janela abriu no sandbox
+  bubblewrap no GNOME real (teste aprovado), editor/clima presentes.
+- 2027-01-01: finalizacao com Leo no PC. Cascata viva: conta Groq
+  gratuita criada por ele, chave so no PC (config.toml 600), Janela
+  respondeu de dentro do sandbox apos correcao de DNS no lancador
+  (binds /run/systemd/resolve + /run/NetworkManager). PDFcraft e
+  Showtime AppImages instalados, LinuxToys instalado (opt-in dele).
+  Pika ensaiado em destino local com restauracao testada OK.
+  Endurecimento conferido pos-boot: wsdd/avahi desligados,
+  permissoes-basicas, kargs aplicados, SELinux Enforcing, firewall
+  ativo, maquina sem anunciar nada na rede. Icone da Janela escolhido
+  por Leo (nº 2, escudo grafite/ouro) + .desktop "Brainniack Janela".
+- 2027-01-01: auditoria final (8 refinamentos de fabrica aprovados por
+  Leo e aplicados): wsdd/avahi mascarados na imagem, checklist cobre
+  anuncio/kargs/LUKS/permissoes, comentario honesto de rede no
+  lancador, StartupWMClass, LinuxToys pinado com checksum,
+  primeiro-uso ensina cascata e fixar na barra, preparar-apps baixa
+  Showtime pelo endereco direto com SHA-256.
+
+## Pendencias reais (dependem de Leo)
+
+1. HD externo em prontidao -> backup real do Pika nele com restauracao
+   testada -> so entao decisao de instalacao limpa com LUKS
+   (frase-senha criada por ele no instalador).
+2. Confirmar arquivos de chave apagados do celular + 2FA do GitHub.
+3. Instalador do app pago de sincronizacao, quando ele enviar
+   (Syncthing segue excluido).
+4. Inventario de rede/CGNAT antes de VPN/YubiKey (congelado).
+5. ISO consolidada no Drive so apos o fechamento acima.
