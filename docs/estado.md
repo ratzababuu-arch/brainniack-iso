@@ -77,6 +77,15 @@
   lancador, StartupWMClass, LinuxToys pinado com checksum,
   primeiro-uso ensina cascata e fixar na barra, preparar-apps baixa
   Showtime pelo endereco direto com SHA-256.
+- 2027-01-01 (noite): Janela 0.2.0 (bioma fase 2, parte B) preparada
+  no repo local, SEM commit/push: cascata completa Groq->Z.AI->
+  Cloudflare->OpenRouter (config atual do Groq segue primario; reservas
+  em [provedores.<nome>]), aba Notas com proposta+diff+aprovacao
+  restrita a ~/Brainniack-Agente, painel Limites real da sessao.
+  Binario novo em files/system/usr/bin/brainniack-janela (990112 bytes,
+  sha256 f930e951...), lancador sem mudanca de binds (ja cobriam a
+  pasta rw), primeiro-uso atualizado. Chega ao PC so apos commit/push
+  aprovado + build assinado + update.
 
 ## Pendencias reais (dependem de Leo)
 
