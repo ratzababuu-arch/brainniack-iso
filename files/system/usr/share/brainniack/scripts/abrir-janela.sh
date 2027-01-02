@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Brainniack Janela 0.2.0 (bioma fase 2): embutida na imagem (/usr/bin), zero residente.
+# Brainniack Janela 0.3.0 (bioma fase 2): embutida na imagem (/usr/bin), zero residente.
 # Cascata Groq->Z.AI->Cloudflare->OpenRouter; notas aprovadas gravam so
 # em ~/Brainniack-Agente (bind rw abaixo), sempre apos diff+aprovacao.
 # Sandbox bubblewrap em miniatura (identidade do agente): enxerga so

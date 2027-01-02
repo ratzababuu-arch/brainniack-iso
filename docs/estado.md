@@ -87,6 +87,19 @@
   pasta rw), primeiro-uso atualizado. Chega ao PC so apos commit/push
   aprovado + build assinado + update.
 
+- 2027-01-01 (noite, paridade Hidra): Janela 0.3.0 publicada na
+  imagem: busca BM25 local nas notas com citacao nota:linha (aba
+  propria + caixa na Conversa que lista os trechos enviados),
+  descanso da cascata por classe de erro persistido (Retry-After,
+  cota diaria ate meia-noite UTC, 5xx/rede, modelo morto 404),
+  registro de cota por chamada (cota.jsonl) + painel Limites e cota
+  (sessao/hoje/tokens/latencia/descanso), auditoria append-only com
+  hash SHA-256 encadeado sem conteudo/chave (auditoria.jsonl,
+  verificacao no painel), medidor de contexto com aviso 70/90%.
+  Estado em ~/.local/state/brainniack-janela (bind ja existente do
+  sandbox; icone escudo e rolagem da 0.2.1 intactos). 27 testes
+  verdes. Binario 1186560 bytes, sha256 bb4af18b...
+
 ## Pendencias reais (dependem de Leo)
 
 1. HD externo em prontidao -> backup real do Pika nele com restauracao
