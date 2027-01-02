@@ -18,6 +18,13 @@ modules:
       - source: system
         destination: /
 
+  # Cache de ícones/desktop regenerado após o overlay (0.2.1: escudo da
+  # Janela não aparecia porque o cache da base nunca era refeito).
+  - type: script
+    snippets:
+      - gtk-update-icon-cache -f /usr/share/icons/hicolor || true
+      - update-desktop-database /usr/share/applications || true
+
   # dconf de verdade (keyfiles em /etc/dconf/db/distro.d) compilado no boot.
   - type: bling
     install:
